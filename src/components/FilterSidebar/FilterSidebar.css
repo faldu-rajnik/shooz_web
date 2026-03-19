@@ -1,0 +1,148 @@
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.sidebar__section {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 14px 0;
+}
+
+.sidebar__section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  color: #000;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: var(--g-font-1);
+  padding: 4px 0;
+}
+
+.sidebar__section-content {
+  padding-top: 10px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.sidebar__section-content.open {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* Checkbox Items */
+.sidebar__filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+}
+
+.sidebar__filter-item input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  accent-color: var(--g-main-2);
+}
+
+.sidebar__show-more {
+  font-size: 12px;
+  color: #000;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: 8px;
+  display: inline-block;
+  background: none;
+  border: none;
+  font-family: var(--g-font-1);
+}
+
+/* Price Slider */
+.sidebar__slider {
+  width: 100%;
+  margin-top: 8px;
+  accent-color: #000;
+  cursor: pointer;
+}
+
+.sidebar__price-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.sidebar__price-input {
+  width: 70px;
+  height: 34px;
+  border: 1px solid #ddd;
+  padding: 0 8px;
+  font-size: 13px;
+  font-family: var(--g-font-1);
+  border-radius: 2px;
+  background: #fff;
+}
+
+/* Color Swatches */
+.sidebar__colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sidebar__swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+  padding: 0;
+}
+.sidebar__swatch:hover {
+  border-color: #999;
+}
+
+/* Size Buttons */
+.sidebar__sizes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sidebar__size-btn {
+  padding: 7px 16px;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--g-font-1);
+  transition: all 0.2s ease;
+  border-radius: 2px;
+}
+.sidebar__size-btn:hover {
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  .sidebar {
+    width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+}

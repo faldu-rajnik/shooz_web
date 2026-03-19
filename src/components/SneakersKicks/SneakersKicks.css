@@ -1,0 +1,59 @@
+.sneakers-kicks__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 16px 20px 32px;
+}
+
+.sneakers-kicks__tab {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #bbb;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.25s ease;
+  font-family: var(--g-font-1);
+}
+.sneakers-kicks__tab.active {
+  color: #000;
+  border-bottom-color: #000;
+}
+.sneakers-kicks__tab:hover {
+  color: #000;
+}
+
+.sneakers-kicks__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: var(--g-container);
+  margin: 0 auto;
+  padding: 0 40px 50px;
+}
+
+@media (max-width: 1100px) {
+  .sneakers-kicks__grid {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0 20px 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sneakers-kicks__tabs {
+    gap: 16px;
+    padding: 12px 16px 24px;
+  }
+  .sneakers-kicks__tab {
+    font-size: 12px;
+  }
+  .sneakers-kicks__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 0 16px 30px;
+  }
+}

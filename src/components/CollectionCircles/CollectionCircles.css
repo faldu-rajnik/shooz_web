@@ -1,0 +1,96 @@
+.coll-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: var(--g-container);
+  margin: 0 auto;
+  padding: 50px 40px;
+}
+
+.coll-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  min-height: 260px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.coll-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.coll-card__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.coll-card:hover .coll-card__bg {
+  transform: scale(1.06);
+}
+
+
+
+.coll-card__text {
+  position: relative;
+  z-index: 2;
+  padding: 28px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.coll-card__subtitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #000;
+  margin-bottom: 8px;
+}
+
+.coll-card__title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #000;
+  margin-bottom: 16px;
+}
+
+.coll-card__link {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ae3f4f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.2s;
+  width: fit-content;
+}
+
+
+@media (max-width: 1100px) {
+  .coll-cards {
+    padding: 30px 20px;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .coll-cards {
+    grid-template-columns: 1fr;
+    padding: 24px 16px;
+    gap: 14px;
+  }
+  .coll-card {
+    min-height: 200px;
+  }
+  .coll-card__title {
+    font-size: 22px;
+  }
+}

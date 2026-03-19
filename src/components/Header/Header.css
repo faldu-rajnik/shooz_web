@@ -1,0 +1,267 @@
+.header {
+  background: var(--header-background);
+  height: 80px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 1px solid rgba(var(--header-border-color), 0.5);
+  transition: box-shadow var(--duration-long) ease;
+}
+
+.header__inner {
+  max-width: var(--g-container);
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header--scrolled {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.header__logo {
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.header__logo-img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+/* Desktop Nav */
+.header__nav {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+
+.header__nav-item {
+  position: relative;
+}
+
+.header__nav-link {
+  color: var(--header-menucolor);
+  font-size: var(--menu_font_size);
+  font-weight: var(--menu_font_weight);
+  text-transform: var(--menu_type_text);
+  letter-spacing: var(--menu_spacing);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  transition: color var(--duration-default) ease;
+  background: none;
+  border: none;
+  text-decoration: none;
+  font-family: var(--g-font-1);
+  white-space: nowrap;
+}
+
+.header__nav-link:hover,
+.header__nav-link.active {
+  color: var(--header-menuhover);
+}
+
+.header__nav-link--buynow {
+  position: relative;
+}
+
+.header__sale-badge {
+  background: var(--g-label-new);
+  color: #fff;
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 700;
+  position: absolute;
+  top: -6px;
+  right: -30px;
+}
+
+/* ===== MEGA MENU ===== */
+.mega-menu {
+  position: fixed;
+  top: 80px; /* fallback; overridden inline by JS */
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid #eee;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  z-index: 199;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.mega-menu--open {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+
+.mega-menu__cols {
+  display: flex;
+  gap: 0;
+  max-width: var(--g-container);
+  margin: 0 auto;
+  padding: 32px 40px;
+  align-items: flex-start;
+}
+
+.mega-menu__col {
+  flex: 1;
+  padding-right: 32px;
+}
+
+.mega-menu__heading {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #000;
+  margin-bottom: 14px;
+}
+
+.mega-menu__col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mega-menu__col ul li {
+  margin-bottom: 8px;
+}
+
+.mega-menu__col ul li a {
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.mega-menu__col ul li a:hover {
+  color: var(--header-menuhover);
+}
+
+/* Category image cards */
+.mega-menu__cats {
+  display: flex;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.mega-menu__cat-card {
+  width: 160px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.mega-menu__cat-card:hover {
+  transform: translateY(-3px);
+}
+
+.mega-menu__cat-card img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.mega-menu__cat-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 2px;
+}
+
+.mega-menu__cat-count {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+/* Actions */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header__actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #000;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: color var(--duration-default) ease;
+}
+
+.header__actions button:hover {
+  color: var(--header-menuhover);
+}
+
+.header__badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  background: var(--g-main-2);
+  color: #fff;
+  font-size: 9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.header__cart-count {
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+.header__hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: 60px;
+  }
+  .header__inner {
+    padding: 0 16px;
+  }
+
+  .header__nav {
+    display: none;
+  }
+
+  .header__hamburger {
+    display: flex;
+    align-items: center;
+  }
+
+  .header__actions {
+    gap: 10px;
+  }
+}

@@ -1,0 +1,147 @@
+.timeless-section {
+  background: #2a2a2a;
+  padding: 50px 40px;
+}
+
+/* ── Header ── */
+.timeless-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.timeless-header__sub {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--g-main-2);
+  margin-bottom: 12px;
+}
+
+.timeless-header__title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.timeless-header__desc {
+  font-size: 14px;
+  color: var(--g-main-2);
+  line-height: 1.6;
+}
+
+/* ── Grid: row1 = 3 equal cols, row2 = 2 x 50% ── */
+.timeless-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "c1 c1 c2 c2 c3 c3"
+    "c4 c4 c4 c5 c5 c5";
+  gap: 12px;
+  max-width: var(--g-container);
+  margin: 0 auto;
+}
+.timeless-grid__card:nth-child(1) { grid-area: c1; }
+.timeless-grid__card:nth-child(2) { grid-area: c2; }
+.timeless-grid__card:nth-child(3) { grid-area: c3; }
+.timeless-grid__card:nth-child(4) { grid-area: c4; }
+.timeless-grid__card:nth-child(5) { grid-area: c5; }
+
+/* ── Card ── */
+.timeless-grid__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: pointer;
+  height: 240px;
+}
+
+.timeless-grid__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.timeless-grid__card:hover img {
+  transform: scale(1.07);
+}
+
+.timeless-grid__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+  background: linear-gradient(transparent 30%, rgba(0, 0, 0, 0.65) 100%);
+  z-index: 2;
+}
+
+.timeless-grid__subtitle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 8px;
+}
+
+.timeless-grid__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.timeless-grid__link {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  padding-bottom: 2px;
+  width: fit-content;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+.timeless-grid__card:hover .timeless-grid__link {
+  border-color: #fff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .timeless-section {
+    padding: 40px 20px;
+  }
+  .timeless-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "c1 c1 c2 c2"
+      "c3 c3 c4 c4"
+      "c5 c5 c5 c5";
+  }
+}
+
+@media (max-width: 768px) {
+  .timeless-section {
+    padding: 30px 16px;
+  }
+  .timeless-header__title {
+    font-size: 26px;
+  }
+  .timeless-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "c1" "c2" "c3" "c4" "c5";
+  }
+  .timeless-grid__card {
+    height: 200px;
+  }
+}

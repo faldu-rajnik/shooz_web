@@ -1,0 +1,45 @@
+.marquee {
+  background: linear-gradient(90deg, #6b2d8b 0%, #ae3f4f 100%);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 11px 0;
+  position: relative;
+}
+
+.marquee__track {
+  display: inline-flex;
+  animation: marqueeScroll 80s linear infinite;
+}
+
+.marquee__track:hover {
+  animation-play-state: paused;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 60px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  gap: 6px;
+}
+
+.marquee__dismiss {
+  color: #ffffff;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+.marquee__sep {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .marquee__item {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}

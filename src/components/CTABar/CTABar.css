@@ -1,0 +1,42 @@
+.cta-bar {
+  background: linear-gradient(90deg, #6b2d8b 0%, #ae3f4f 100%);
+  padding: 22px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.cta-bar__text {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.cta-bar__btn {
+  background: #3a4f8a;
+  color: #fff;
+  padding: 13px 28px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  font-family: var(--g-font-1);
+  border-radius: 2px;
+  transition: background 0.25s ease;
+  white-space: nowrap;
+}
+.cta-bar__btn:hover {
+  background: #2e3f6e;
+}
+
+@media (max-width: 768px) {
+  .cta-bar {
+    padding: 20px 16px;
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+  }
+}

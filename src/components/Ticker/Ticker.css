@@ -1,0 +1,36 @@
+.ticker {
+  background: linear-gradient(90deg, #6b2d8b 0%, #ae3f4f 100%);
+  padding: 11px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker__track {
+  display: inline-flex;
+  animation: marqueeScroll 80s linear infinite;
+}
+.ticker__track:hover {
+  animation-play-state: paused;
+}
+
+.ticker__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 60px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  gap: 6px;
+}
+
+.ticker__link {
+  color: #fff;
+  text-decoration: underline;
+  margin-left: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ticker__sep {
+  display: none;
+}
